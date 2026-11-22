@@ -13,6 +13,7 @@ import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 class BookingServiceTest {
     private VehicleRepository vehicles;
@@ -68,7 +69,7 @@ class BookingServiceTest {
         assertEquals(HttpStatus.BAD_REQUEST, error.getStatusCode());
         assertEquals(0, vehicleLookups);
         assertEquals(0, overlapChecks);
-        assertEquals(null, savedBooking);
+        assertNull(savedBooking);
     }
 
     @Test
@@ -95,7 +96,7 @@ class BookingServiceTest {
 
         assertEquals(HttpStatus.CONFLICT, error.getStatusCode());
         assertEquals(1, overlapChecks);
-        assertEquals(null, savedBooking);
+        assertNull(savedBooking);
     }
 
     @Test
@@ -108,7 +109,7 @@ class BookingServiceTest {
         assertEquals(HttpStatus.NOT_FOUND, error.getStatusCode());
         assertEquals(1, vehicleLookups);
         assertEquals(0, overlapChecks);
-        assertEquals(null, savedBooking);
+        assertNull(savedBooking);
     }
 
     private static <T> T proxy(Class<T> repositoryType, RepositoryCall call) {
